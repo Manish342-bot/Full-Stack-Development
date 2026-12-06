@@ -1,0 +1,845 @@
+/* Colours
+   I keep all the colours here as variables so I can change the theme in one place.
+   Use them like this: color: var(--ink); */
+:root {
+    --ink: #1e1b4b;
+    --text: #4b5563;
+    --indigo: #4f46e5;
+    --violet: #7c3aed;
+    --pink: #db2777;
+    --amber: #f59e0b;
+    --mint: #10b981;
+    --bg: #f5f3ff;
+    --line: #e9e5ff;
+    --grad-main: linear-gradient(135deg, #4f46e5, #7c3aed 50%, #db2777);
+    --grad-warm: linear-gradient(135deg, #f59e0b, #fb7185);
+    --shadow: 0 10px 30px rgba(30, 27, 75, 0.08);
+    --shadow-hover: 0 20px 40px rgba(79, 70, 229, 0.2);
+}
+
+/* Base */
+/* remove the browser's default spacing, and make padding/border count inside the width */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* menu links glide to their section instead of jumping */
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.65;
+    color: var(--text);
+    background-color: var(--bg);
+}
+
+/* images never get wider than their box (important on phones) */
+img {
+    max-width: 100%;
+    display: block;
+}
+
+a {
+    color: var(--violet);
+    text-decoration: none;
+}
+
+a:hover {
+    color: var(--pink);
+}
+
+h1, h2, h3 {
+    color: var(--ink);
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+}
+
+h2 {
+    font-size: 1.9rem;
+    font-weight: 800;
+}
+
+h3 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 0.4rem;
+}
+
+code, kbd {
+    font-family: Consolas, "Courier New", monospace;
+    background-color: #ede9fe;
+    color: var(--violet);
+    padding: 0.1rem 0.4rem;
+    border-radius: 5px;
+    font-size: 0.88em;
+}
+
+/* keeps content centred and stops it stretching too wide on big screens */
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1.25rem;
+}
+
+/* Header - logo and menu are stacked on mobile, side by side on desktop (see media query) */
+.site-header {
+    background: #1e1b4b;
+    padding: 0.9rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.9rem;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.brand-logo {
+    width: 48px;
+    height: 48px;
+}
+
+.brand h1 {
+    color: #ffffff;
+    font-size: 1.6rem;
+}
+
+.tagline {
+    font-size: 0.85rem;
+    color: #c7d2fe;
+}
+
+/* Navigation */
+.main-nav ul {
+    list-style: none;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap; /* links move to a new line when there isn't enough room */
+    justify-content: center;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.main-nav a {
+    display: block;
+    color: #e0e7ff;
+    padding: 0.45rem 0.9rem;
+    border-radius: 999px; /* a very big radius gives a pill shape */
+    font-size: 0.92rem;
+    transition: background 0.3s, color 0.3s;
+}
+
+.main-nav a:hover,
+.main-nav a:focus {
+    background: var(--grad-warm);
+    color: #ffffff;
+}
+
+/* Hero with background photo
+   Two backgrounds are layered: the dark see-through gradient sits on top
+   of the photo so the white text is easy to read. */
+.hero {
+    background:
+        linear-gradient(100deg, rgba(30, 27, 75, 0.92) 0%, rgba(79, 70, 229, 0.75) 55%, rgba(219, 39, 119, 0.35) 100%),
+        url("../images/backgrounds/hero-students.jpg") center / cover no-repeat;
+    color: #e0e7ff;
+    padding: 5rem 0;
+}
+
+.hero-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.4rem;
+}
+
+.hero h2 {
+    color: #ffffff;
+    font-size: 2.4rem;
+    max-width: 14ch; /* about 14 characters wide, so the title breaks onto two lines */
+}
+
+.hero p {
+    max-width: 560px;
+    font-size: 1.05rem;
+}
+
+.btn {
+    display: inline-block;
+    background: var(--grad-warm);
+    color: #ffffff;
+    padding: 0.8rem 1.8rem;
+    border-radius: 999px;
+    font-weight: 700;
+    box-shadow: 0 10px 25px rgba(245, 158, 11, 0.35);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.btn:hover {
+    color: #ffffff;
+    transform: translateY(-3px); /* lifts the button up a little */
+    box-shadow: 0 14px 30px rgba(245, 158, 11, 0.45);
+}
+
+.hero-stats {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.hero-stats li {
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 14px;
+    padding: 0.6rem 1.1rem;
+    font-size: 0.85rem;
+}
+
+.hero-stats strong {
+    display: block;
+    font-size: 1.4rem;
+    color: #ffffff;
+}
+
+/* Sections */
+.section {
+    padding: 4rem 0;
+}
+
+.section-white {
+    background-color: #ffffff;
+}
+
+.section-head {
+    margin-bottom: 2rem;
+}
+
+.section-head h2 {
+    display: inline-block;
+    padding-bottom: 0.4rem;
+    margin-bottom: 0.6rem;
+    /* gradient underline: a normal border can't be a gradient, border-image can */
+    border-bottom: 4px solid;
+    border-image: var(--grad-main) 1;
+}
+
+/* Shared card styles */
+.course-card,
+.material-card {
+    display: flex;
+    flex-direction: column;
+    background-color: #ffffff;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    overflow: hidden; /* cuts the photo corners so they follow the rounded card */
+    box-shadow: var(--shadow);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.course-card:hover,
+.material-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-hover);
+}
+
+.course-card img,
+.material-card img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover; /* fills the space without squashing the photo (extra edges get cropped) */
+    transition: transform 0.5s;
+}
+
+.course-card:hover img,
+.material-card:hover img {
+    transform: scale(1.05);
+}
+
+/* flex: 1 lets the text part fill the rest of the card, so all cards in a row are equal height */
+.card-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 1.25rem;
+}
+
+/* Courses (CSS Grid) - 1 column on mobile, 2 on tablet, 3 on desktop */
+.course-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+}
+
+.course-meta {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: auto; /* pushes the tags to the bottom so they line up across cards */
+    padding-top: 0.5rem;
+}
+
+.course-meta li {
+    background-color: #ede9fe;
+    color: var(--violet);
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 0.15rem 0.65rem;
+    border-radius: 999px;
+}
+
+/* give the 2nd and 3rd tag their own colours */
+.course-meta li:nth-child(2) {
+    background-color: #fce7f3;
+    color: var(--pink);
+}
+
+.course-meta li:nth-child(3) {
+    background-color: #d1fae5;
+    color: #047857;
+}
+
+/* Featured course: text over the photo
+   The card is position: relative, so the photo (position: absolute) is placed
+   inside the card. inset: 0 stretches the photo to all four edges. */
+.featured {
+    position: relative;
+    min-height: 360px;
+    justify-content: flex-end; /* text sits at the bottom of the card */
+    border: none;
+}
+
+.featured img {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+}
+
+.featured .card-body {
+    position: relative; /* keeps the text above the photo */
+    flex: none;
+    padding: 2rem;
+    /* dark at the bottom, fading to clear, so the text is readable on any photo */
+    background: linear-gradient(to top, rgba(30, 27, 75, 0.95) 30%, rgba(30, 27, 75, 0));
+    color: #e0e7ff;
+}
+
+.featured h3 {
+    color: #ffffff;
+    font-size: 1.6rem;
+}
+
+.featured .course-meta li {
+    background-color: rgba(255, 255, 255, 0.18);
+    color: #ffffff;
+}
+
+.badge {
+    align-self: flex-start; /* stops the badge stretching across the whole card */
+    background: var(--grad-warm);
+    color: #ffffff;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.2rem 0.75rem;
+    border-radius: 999px;
+}
+
+/* Study materials (Flexbox) */
+.material-list {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: stretch;
+    gap: 1.5rem;
+    margin-bottom: 2.5rem;
+}
+
+/* flex: grow shrink width - full width on mobile, changed in the media queries */
+.material-card {
+    flex: 1 1 100%;
+}
+
+.material-card img {
+    height: 160px;
+}
+
+.material-card a {
+    margin-top: auto; /* keeps every link at the bottom of its card */
+    font-weight: 700;
+}
+
+.library-figure img {
+    width: 100%;
+    height: 320px;
+    object-fit: cover;
+    border-radius: 20px;
+}
+
+figcaption {
+    margin-top: 0.75rem;
+    font-size: 0.9rem;
+    font-style: italic;
+    text-align: center;
+    color: #6b7280;
+}
+
+/* Media lessons with background photo (darkened a lot so the players stand out) */
+.media-section {
+    background:
+        linear-gradient(rgba(30, 27, 75, 0.9), rgba(30, 27, 75, 0.94)),
+        url("../images/backgrounds/media-bg.jpg") center / cover no-repeat;
+    color: #c7d2fe;
+}
+
+.media-section h2,
+.media-section h3 {
+    color: #ffffff;
+}
+
+.media-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    align-items: start;
+}
+
+.media-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    background: rgba(255, 255, 255, 0.06); /* white at 6% = slightly lighter glass look */
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 20px;
+    padding: 1.25rem;
+}
+
+.media-card video,
+.media-card img {
+    width: 100%;
+    border-radius: 14px;
+    background-color: #000000;
+}
+
+/* keeps the video box widescreen shaped before the video loads */
+.media-card video {
+    aspect-ratio: 16 / 9;
+}
+
+.media-card img {
+    height: 200px;
+    object-fit: cover;
+}
+
+.media-card audio {
+    width: 100%;
+}
+
+.credit {
+    font-size: 0.8rem;
+    color: #a5b4fc;
+}
+
+.credit a {
+    margin-left: 0.3rem;
+    color: #fbcfe8;
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+.credit a:hover {
+    color: var(--amber);
+}
+
+/* Main content + sidebar (CSS Grid) - sidebar goes below on small screens, beside on desktop */
+.page-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    padding-top: 4rem;
+    padding-bottom: 4rem;
+}
+
+.content {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.panel,
+.side-box {
+    background-color: #ffffff;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 1.75rem;
+    box-shadow: var(--shadow);
+}
+
+.panel h2 {
+    margin-bottom: 1.25rem;
+}
+
+/* Tutorials */
+.tutorial-row {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.tutorial {
+    flex: 1;
+    background-color: #faf9ff;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 1.25rem;
+}
+
+/* I hide the normal numbers/bullets and draw my own with ::before below */
+.tutorial ol,
+.tutorial ul {
+    list-style: none;
+    margin-top: 0.75rem;
+}
+
+.tutorial li {
+    position: relative;
+    padding-left: 2.2rem;
+    margin-bottom: 0.7rem;
+}
+
+/* CSS counter: starts at 0 on the list and goes up by 1 for each item */
+.tutorial ol {
+    counter-reset: step;
+}
+
+.tutorial ol li {
+    counter-increment: step;
+}
+
+/* the round numbered circle in front of each step */
+.tutorial ol li::before {
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1.6rem;
+    height: 1.6rem;
+    border-radius: 50%;
+    background: var(--grad-main);
+    color: #ffffff;
+    font-size: 0.8rem;
+    font-weight: 700;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* small square turned 45deg to make a diamond bullet */
+.tutorial ul li::before {
+    content: "";
+    position: absolute;
+    left: 0.4rem;
+    top: 0.5rem;
+    width: 0.6rem;
+    height: 0.6rem;
+    border-radius: 2px;
+    background: var(--grad-warm);
+    transform: rotate(45deg);
+}
+
+/* Announcements - a timeline: dashed line on the left with a coloured dot for each post */
+.announcement {
+    position: relative;
+    margin-left: 0.5rem;
+    padding: 0 0 1.25rem 1.5rem;
+    border-left: 2px dashed #d8d2ff;
+}
+
+.announcement:last-child {
+    padding-bottom: 0;
+}
+
+.announcement::before {
+    content: "";
+    position: absolute;
+    left: -8px; /* half the dot's width, so it sits centred on the line */
+    top: 0.25rem;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--pink);
+    box-shadow: 0 0 0 4px #fce7f3; /* a shadow with no blur works as a soft ring */
+}
+
+.announcement:nth-of-type(2)::before {
+    background: var(--indigo);
+    box-shadow: 0 0 0 4px #e0e7ff;
+}
+
+.announcement:nth-of-type(3)::before {
+    background: var(--mint);
+    box-shadow: 0 0 0 4px #d1fae5;
+}
+
+.date {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--violet);
+    background-color: #ede9fe;
+    padding: 0.05rem 0.6rem;
+    border-radius: 999px;
+    margin-bottom: 0.4rem;
+}
+
+/* Sidebar */
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.side-box h2 {
+    font-size: 1.15rem;
+    padding-bottom: 0.6rem;
+    margin-bottom: 0.9rem;
+    border-bottom: 2px solid var(--line);
+}
+
+.link-list,
+.deadline-list {
+    list-style: none;
+}
+
+/* space between links, but not above the first one */
+.link-list li + li {
+    margin-top: 0.4rem;
+}
+
+.link-list a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.55rem 0.85rem;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background-color: #faf9ff;
+    color: var(--ink);
+    font-weight: 600;
+    font-size: 0.92rem;
+    transition: background 0.25s, color 0.25s;
+}
+
+/* adds the ↗ arrow at the end of each link ("\2197" is the code for it) */
+.link-list a::after {
+    content: "\2197";
+    color: var(--violet);
+}
+
+.link-list a:hover,
+.link-list a:focus {
+    background: var(--grad-main);
+    color: #ffffff;
+}
+
+.link-list a:hover::after,
+.link-list a:focus::after {
+    color: #ffffff;
+}
+
+.deadline-list li {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.45rem 0;
+    color: var(--ink);
+}
+
+.deadline-list strong {
+    min-width: 62px;
+    text-align: center;
+    background: var(--grad-warm);
+    color: #ffffff;
+    font-size: 0.78rem;
+    padding: 0.2rem 0.5rem;
+    border-radius: 8px;
+}
+
+.tip-box {
+    background: var(--grad-warm);
+    border: none;
+    color: #ffffff;
+}
+
+.tip-box h2 {
+    color: #ffffff;
+    border-bottom-color: rgba(255, 255, 255, 0.35);
+}
+
+/* Footer (CSS Grid) */
+.site-footer {
+    background-color: #1e1b4b;
+    color: #a5b4fc;
+    padding: 3rem 0 1.25rem;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+}
+
+.footer-grid h2 {
+    color: #ffffff;
+    font-size: 1.15rem;
+    margin-bottom: 0.6rem;
+}
+
+.footer-grid ul {
+    list-style: none;
+}
+
+.footer-grid li {
+    margin-bottom: 0.4rem;
+}
+
+.site-footer a {
+    color: #f9a8d4;
+}
+
+.site-footer a:hover {
+    color: var(--amber);
+}
+
+.copyright {
+    grid-column: 1 / -1; /* from the first to the last grid line = spans every column */
+    text-align: center;
+    border-top: 1px solid #2e2a6b;
+    padding-top: 1.25rem;
+    font-size: 0.85rem;
+}
+
+/* Responsive design
+   The styles above are for mobile. The media queries below only add changes
+   once the screen is wide enough (this is called mobile-first). */
+
+/* Tablet - 600px and wider */
+@media (min-width: 600px) {
+    .hero {
+        padding: 7rem 0;
+    }
+
+    .hero h2 {
+        font-size: 3rem;
+    }
+
+    .course-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    /* featured card takes a full row, and so does the last card so there's no empty gap */
+    .featured,
+    .course-card:last-child {
+        grid-column: span 2;
+    }
+
+    /* 2 cards per row (50% minus the gap between them) */
+    .material-card {
+        flex: 1 1 calc(50% - 1.5rem);
+    }
+
+    .tutorial-row {
+        flex-direction: row;
+    }
+
+    .sidebar {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .side-box {
+        flex: 1 1 calc(50% - 1.5rem);
+    }
+
+    .footer-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* Desktop - 1024px and wider */
+@media (min-width: 1024px) {
+    /* header stays at the top of the screen while scrolling */
+    .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        flex-direction: row;
+        justify-content: space-between;
+        padding: 0.9rem 2.5rem;
+    }
+
+    /* leaves room for the sticky header when a menu link jumps to a section */
+    section[id],
+    footer[id] {
+        scroll-margin-top: 5rem;
+    }
+
+    .hero {
+        padding: 9rem 0;
+    }
+
+    .hero h2 {
+        font-size: 3.6rem;
+    }
+
+    .course-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    /* featured card is now 2 columns wide and 2 rows tall */
+    .featured {
+        grid-row: span 2;
+    }
+
+    /* last card goes back to normal size in the 3-column layout */
+    .course-card:last-child {
+        grid-column: auto;
+    }
+
+    /* 4 cards in one row */
+    .material-card {
+        flex: 1 1 calc(25% - 1.5rem);
+    }
+
+    /* video gets 2 parts of the width, the music card gets 1 */
+    .media-grid {
+        grid-template-columns: 2fr 1fr;
+    }
+
+    /* main content 3 parts, sidebar 1 part */
+    .page-layout {
+        grid-template-columns: 3fr 1fr;
+        align-items: start;
+    }
+
+    .sidebar {
+        flex-direction: column;
+        flex-wrap: nowrap;
+    }
+
+    .side-box {
+        flex: none;
+    }
+}

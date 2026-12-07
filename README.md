@@ -1,4 +1,4 @@
-# StudyNest – Student Learning Resource Platform
+# Gyan Hub – Student Learning Resource Platform
 
 A responsive learning resource website built with HTML and CSS for the Week 1 Full Stack Development workshop.
 

@@ -1,5 +1,8 @@
-# Gyan Hub – Student Learning Resource Platform
+# Full Stack Development – Workshops
 
-A responsive learning resource website built with HTML and CSS for the Week_1 Full Stack Development workshop.
+Weekly workshop projects for the Full Stack Development module. Each week builds on Gyan Hub, a student learning resource platform.
 
-**Live site:** https://fullstack-student.bicnepal.edu.np/~np02cs4a250146/workshops/week1/
+| Week | Folder | What it covers | Live site |
+|---|---|---|---|
+| 1 | [Week_1](Week_1) | Responsive website with HTML and CSS | [week1](https://fullstack-student.bicnepal.edu.np/~np02cs4a250146/workshops/week1/) |
+| 2 | [Week_2](Week_2) | PHP arrays, foreach loops, array_filter / array_map / array_reduce, reusable functions in `functions.php` | [week2](https://fullstack-student.bicnepal.edu.np/~np02cs4a250146/workshops/week2/) |

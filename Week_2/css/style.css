@@ -1,0 +1,986 @@
+/* Colours
+   I keep all the colours here as variables so I can change the theme in one place.
+   Use them like this: color: var(--ink); */
+:root {
+    --black: #0c0d0d;
+    --dark: #18181a;
+    --ink: #18181a;
+    --text: #5c5c66;
+    --muted: #797980;
+    --purple: #673de6;
+    --purple-light: #9d99ff;
+    --purple-soft: #f1edfb;
+    --coral: #ff4646;
+    --green: #009e5b;
+    --bg: #f8f9fa;
+    --line: #e4e4e8;
+    /* black fading into purple, used for the Tip of the Day box */
+    --grad-glow: linear-gradient(150deg, #0c0d0d 30%, #3d2391 68%, #673de6 88%, #b452ff 100%);
+    --shadow-hover: 0 18px 40px rgba(103, 61, 230, 0.16);
+}
+
+/* Base */
+/* remove the browser's default spacing, and make padding/border count inside the width */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* menu links glide to their section instead of jumping */
+html {
+    scroll-behavior: smooth;
+}
+
+/* DM Sans is loaded in index.html; Segoe UI is the backup if it can't load */
+body {
+    font-family: "DM Sans", "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.65;
+    color: var(--text);
+    background-color: var(--bg);
+}
+
+/* images never get wider than their box (important on phones) */
+img {
+    max-width: 100%;
+    display: block;
+}
+
+a {
+    color: var(--purple);
+    text-decoration: none;
+}
+
+a:hover {
+    color: var(--black);
+}
+
+/* big headings with normal weight and slightly tighter letters give the clean, modern look */
+h1, h2, h3 {
+    color: var(--ink);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+}
+
+h2 {
+    font-size: 2rem;
+    font-weight: 500;
+}
+
+h3 {
+    font-size: 1.15rem;
+    font-weight: 600;
+    margin-bottom: 0.4rem;
+}
+
+code, kbd {
+    font-family: Consolas, "Courier New", monospace;
+    background-color: var(--purple-soft);
+    color: var(--purple);
+    padding: 0.1rem 0.4rem;
+    border-radius: 6px;
+    font-size: 0.88em;
+}
+
+/* keeps content centred and stops it stretching too wide on big screens */
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1.25rem;
+}
+
+/* Header - logo and menu are stacked on mobile, side by side on desktop (see media query) */
+.site-header {
+    background: #000000;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 0.9rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.9rem;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.brand-logo {
+    width: 44px;
+    height: 44px;
+}
+
+.brand h1 {
+    color: #ffffff;
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.tagline {
+    font-size: 0.82rem;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+/* Navigation - all the links sit inside one rounded dark bar */
+.main-nav ul {
+    list-style: none;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap; /* links move to a new line when there isn't enough room */
+    justify-content: center;
+    align-items: center;
+    gap: 0.2rem;
+    padding: 0.3rem;
+    background-color: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 24px;
+}
+
+.main-nav a {
+    display: block;
+    color: rgba(255, 255, 255, 0.85);
+    padding: 0.4rem 0.95rem;
+    border-radius: 999px; /* a very big radius gives a pill shape */
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: background 0.3s, color 0.3s;
+}
+
+/* the hovered link turns into a white pill */
+.main-nav a:hover,
+.main-nav a:focus {
+    background-color: #ffffff;
+    color: var(--ink);
+}
+
+/* Hero with background photo
+   Three backgrounds are layered, top one first: a purple glow on the right,
+   a black see-through gradient so the white text is easy to read, then the photo. */
+.hero {
+    background:
+        radial-gradient(circle at 85% 35%, rgba(103, 61, 230, 0.55), transparent 45%),
+        linear-gradient(100deg, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.85) 50%, rgba(0, 0, 0, 0.5) 100%),
+        url("../images/backgrounds/hero-students.jpg?v=2") center / cover no-repeat;
+    color: rgba(255, 255, 255, 0.8);
+    padding: 5rem 0;
+}
+
+.hero-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.5rem;
+}
+
+.hero h2 {
+    color: #ffffff;
+    font-size: 2.6rem;
+    max-width: 14ch; /* about 14 characters wide, so the title breaks onto two lines */
+}
+
+/* first part of the title in light purple, on its own line */
+.hero h2 .accent {
+    display: block;
+    color: var(--purple-light);
+}
+
+.hero p {
+    max-width: 560px;
+    font-size: 1.05rem;
+}
+
+/* white button with dark text, turns purple on hover */
+.btn {
+    display: inline-block;
+    background-color: #ffffff;
+    color: var(--ink);
+    padding: 0.85rem 2.2rem;
+    border-radius: 12px;
+    font-weight: 600;
+    transition: background 0.3s, color 0.3s, transform 0.3s;
+}
+
+.btn:hover {
+    background-color: var(--purple);
+    color: #ffffff;
+    transform: translateY(-3px); /* lifts the button up a little */
+}
+
+/* stats: big number on top, small label under it, thin line between each one */
+.hero-stats {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    margin-top: 0.5rem;
+}
+
+.hero-stats li {
+    padding-right: 1.5rem;
+    border-right: 1px solid rgba(255, 255, 255, 0.18);
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.hero-stats li:last-child {
+    border-right: none;
+    padding-right: 0;
+}
+
+.hero-stats strong {
+    display: block;
+    font-size: 2rem;
+    font-weight: 500;
+    line-height: 1.2;
+    color: #ffffff;
+}
+
+/* Sections */
+.section {
+    padding: 4.5rem 0;
+}
+
+.section-white {
+    background-color: #ffffff;
+}
+
+/* section titles are centred with a short grey line of text under them */
+.section-head {
+    max-width: 640px;
+    margin: 0 auto 2.5rem;
+    text-align: center;
+}
+
+.section-head h2 {
+    margin-bottom: 0.6rem;
+}
+
+.section-head p {
+    color: var(--muted);
+}
+
+/* Shared card styles
+   The small padding leaves a white frame around the photo, like a picture in a card. */
+.course-card,
+.material-card {
+    display: flex;
+    flex-direction: column;
+    background-color: #ffffff;
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    padding: 0.5rem;
+    overflow: hidden; /* cuts anything that pokes out of the rounded corners */
+    transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+}
+
+.course-card:hover,
+.material-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-hover);
+    border-color: var(--purple-light);
+}
+
+.course-card img,
+.material-card img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover; /* fills the space without squashing the photo (extra edges get cropped) */
+    border-radius: 18px;
+}
+
+/* flex: 1 lets the text part fill the rest of the card, so all cards in a row are equal height */
+.card-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 1rem 0.85rem 0.85rem;
+}
+
+/* Courses (CSS Grid) - 1 column on mobile, 2 on tablet, 3 on desktop */
+.course-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+}
+
+.course-meta {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: auto; /* pushes the tags to the bottom so they line up across cards */
+    padding-top: 0.5rem;
+}
+
+.course-meta li {
+    background-color: var(--purple-soft);
+    color: var(--purple);
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 0.15rem 0.7rem;
+    border-radius: 999px;
+}
+
+/* give the 2nd and 3rd tag their own colours */
+.course-meta li:nth-child(2) {
+    background-color: #e6f6ee;
+    color: #007a46;
+}
+
+.course-meta li:nth-child(3) {
+    background-color: #ffeded;
+    color: #c62828;
+}
+
+/* Featured course: text over the photo
+   The card is position: relative, so the photo (position: absolute) is placed
+   inside the card. inset: 0 stretches the photo to all four edges. */
+.featured {
+    position: relative;
+    min-height: 360px;
+    justify-content: flex-end; /* text sits at the bottom of the card */
+    padding: 0;
+    border: none;
+}
+
+.featured img {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    border-radius: 0;
+}
+
+.featured .card-body {
+    position: relative; /* keeps the text above the photo */
+    flex: none;
+    padding: 2rem;
+    /* black at the bottom, fading to clear, so the text is readable on any photo */
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.92) 35%, rgba(0, 0, 0, 0));
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.featured h3 {
+    color: #ffffff;
+    font-size: 1.8rem;
+    font-weight: 500;
+}
+
+.featured .course-meta li {
+    background-color: rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+}
+
+.badge {
+    align-self: flex-start; /* stops the badge stretching across the whole card */
+    background-color: var(--coral);
+    color: #ffffff;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.2rem 0.75rem;
+    border-radius: 999px;
+}
+
+/* Study materials (Flexbox) */
+.material-list {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: stretch;
+    gap: 1.5rem;
+    margin-bottom: 2.5rem;
+}
+
+/* flex: grow shrink width - full width on mobile, changed in the media queries */
+.material-card {
+    flex: 1 1 100%;
+}
+
+.material-card img {
+    height: 160px;
+}
+
+.material-card a {
+    margin-top: auto; /* keeps every link at the bottom of its card */
+    font-weight: 600;
+}
+
+.library-figure img {
+    width: 100%;
+    height: 320px;
+    object-fit: cover;
+    border-radius: 24px;
+}
+
+figcaption {
+    margin-top: 0.75rem;
+    font-size: 0.9rem;
+    text-align: center;
+    color: var(--muted);
+}
+
+/* Media lessons with background photo
+   Darkened almost to black, with a soft purple glow at the top left. */
+.media-section {
+    background:
+        radial-gradient(ellipse at 15% 0%, rgba(103, 61, 230, 0.4), transparent 55%),
+        linear-gradient(rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.94)),
+        url("../images/backgrounds/media-bg.jpg?v=2") center / cover no-repeat;
+    color: rgba(255, 255, 255, 0.75);
+}
+
+.media-section h2,
+.media-section h3 {
+    color: #ffffff;
+}
+
+.media-section .section-head p {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.media-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    align-items: start;
+}
+
+/* dark cards with a thin light border, like panels floating on the black background */
+.media-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    background-color: rgba(24, 24, 26, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 24px;
+    padding: 1rem 1rem 1.25rem;
+    transition: border-color 0.3s;
+}
+
+.media-card:hover {
+    border-color: rgba(157, 153, 255, 0.55);
+}
+
+.media-card video,
+.media-card img {
+    width: 100%;
+    border-radius: 16px;
+    background-color: #000000;
+}
+
+/* keeps the video box widescreen shaped before the video loads */
+.media-card video {
+    aspect-ratio: 16 / 9;
+}
+
+.media-card img {
+    height: 200px;
+    object-fit: cover;
+}
+
+.media-card audio {
+    width: 100%;
+}
+
+.credit {
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.credit a {
+    margin-left: 0.3rem;
+    color: var(--purple-light);
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+.credit a:hover {
+    color: #ffffff;
+}
+
+/* Main content + sidebar (CSS Grid) - sidebar goes below on small screens, beside on desktop */
+.page-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    padding-top: 4.5rem;
+    padding-bottom: 4.5rem;
+}
+
+.content {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.panel,
+.side-box {
+    background-color: #ffffff;
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    padding: 1.75rem;
+}
+
+.panel h2 {
+    margin-bottom: 1.25rem;
+}
+
+/* Tutorials */
+.tutorial-row {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.tutorial {
+    flex: 1;
+    background-color: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 1.25rem;
+}
+
+/* I hide the normal numbers/bullets and draw my own with ::before below */
+.tutorial ol,
+.tutorial ul {
+    list-style: none;
+    margin-top: 0.75rem;
+}
+
+.tutorial li {
+    position: relative;
+    padding-left: 2.2rem;
+    margin-bottom: 0.7rem;
+}
+
+/* CSS counter: starts at 0 on the list and goes up by 1 for each item */
+.tutorial ol {
+    counter-reset: step;
+}
+
+.tutorial ol li {
+    counter-increment: step;
+}
+
+/* the round numbered circle in front of each step */
+.tutorial ol li::before {
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1.6rem;
+    height: 1.6rem;
+    border-radius: 50%;
+    background-color: var(--purple);
+    color: #ffffff;
+    font-size: 0.8rem;
+    font-weight: 700;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* green tick in front of each habit ("\2713" is the code for ✓) */
+.tutorial ul li::before {
+    content: "\2713";
+    position: absolute;
+    left: 0.3rem;
+    top: 0;
+    color: var(--green);
+    font-weight: 700;
+}
+
+/* Announcements - a timeline: thin line on the left with a coloured dot for each post */
+.announcement {
+    position: relative;
+    margin-left: 0.5rem;
+    padding: 0 0 1.25rem 1.5rem;
+    border-left: 2px solid var(--line);
+}
+
+.announcement:last-child {
+    padding-bottom: 0;
+}
+
+.announcement::before {
+    content: "";
+    position: absolute;
+    left: -8px; /* half the dot's width, so it sits centred on the line */
+    top: 0.25rem;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background-color: var(--purple);
+    box-shadow: 0 0 0 4px var(--purple-soft); /* a shadow with no blur works as a soft ring */
+}
+
+.announcement:nth-of-type(2)::before {
+    background-color: var(--coral);
+    box-shadow: 0 0 0 4px #ffeded;
+}
+
+.announcement:nth-of-type(3)::before {
+    background-color: var(--green);
+    box-shadow: 0 0 0 4px #e6f6ee;
+}
+
+.date {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--purple);
+    background-color: var(--purple-soft);
+    padding: 0.05rem 0.6rem;
+    border-radius: 999px;
+    margin-bottom: 0.4rem;
+}
+
+/* Sidebar */
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.side-box h2 {
+    font-size: 1.15rem;
+    font-weight: 600;
+    padding-bottom: 0.6rem;
+    margin-bottom: 0.5rem;
+    border-bottom: 1px solid var(--line);
+}
+
+.link-list,
+.deadline-list {
+    list-style: none;
+}
+
+/* Quick Links look like a simple list of rows with a line between them */
+.link-list li + li {
+    border-top: 1px solid var(--line);
+}
+
+.link-list a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.65rem 0.25rem;
+    color: var(--ink);
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: color 0.25s, padding 0.25s;
+}
+
+/* adds the ↗ arrow at the end of each link ("\2197" is the code for it) */
+.link-list a::after {
+    content: "\2197";
+    color: var(--purple);
+}
+
+/* on hover the link turns purple and slides right a little */
+.link-list a:hover,
+.link-list a:focus {
+    color: var(--purple);
+    padding-left: 0.6rem;
+}
+
+.deadline-list li {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.45rem 0;
+    color: var(--ink);
+}
+
+.deadline-list strong {
+    min-width: 62px;
+    text-align: center;
+    background-color: var(--coral);
+    color: #ffffff;
+    font-size: 0.78rem;
+    padding: 0.2rem 0.5rem;
+    border-radius: 8px;
+}
+
+.tip-box {
+    background: var(--grad-glow);
+    border: none;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.tip-box h2 {
+    color: #ffffff;
+    border-bottom-color: rgba(255, 255, 255, 0.2);
+}
+
+.tip-box strong {
+    color: var(--purple-light);
+}
+
+/* Footer (CSS Grid) - light grey with small capital headings */
+.site-footer {
+    background-color: #ffffff;
+    border-top: 1px solid var(--line);
+    color: var(--text);
+    padding: 3rem 0 1.25rem;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+}
+
+.footer-grid h2 {
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 0.7rem;
+}
+
+.footer-grid ul {
+    list-style: none;
+}
+
+.footer-grid li {
+    margin-bottom: 0.4rem;
+}
+
+.site-footer a {
+    color: var(--ink);
+}
+
+.site-footer a:hover {
+    color: var(--purple);
+}
+
+.copyright {
+    grid-column: 1 / -1; /* from the first to the last grid line = spans every column */
+    text-align: center;
+    border-top: 1px solid var(--line);
+    padding-top: 1.25rem;
+    font-size: 0.85rem;
+    color: var(--muted);
+}
+
+/* Responsive design
+   The styles above are for mobile. The media queries below only add changes
+   once the screen is wide enough (this is called mobile-first). */
+
+/* Tablet - 600px and wider */
+@media (min-width: 600px) {
+    .hero {
+        padding: 7rem 0;
+    }
+
+    .hero h2 {
+        font-size: 3.4rem;
+    }
+
+    h2 {
+        font-size: 2.4rem;
+    }
+
+    .course-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    /* featured card takes a full row, and so does the last card so there's no empty gap */
+    .featured,
+    .course-card:last-child {
+        grid-column: span 2;
+    }
+
+    /* 2 cards per row (50% minus the gap between them) */
+    .material-card {
+        flex: 1 1 calc(50% - 1.5rem);
+    }
+
+    .tutorial-row {
+        flex-direction: row;
+    }
+
+    .sidebar {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .side-box {
+        flex: 1 1 calc(50% - 1.5rem);
+    }
+
+    .footer-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* Desktop - 1024px and wider */
+@media (min-width: 1024px) {
+    /* header stays at the top of the screen while scrolling */
+    .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        flex-direction: row;
+        justify-content: space-between;
+        padding: 0.8rem 2.5rem;
+    }
+
+    /* on one line the menu bar can be a full pill */
+    .main-nav ul {
+        border-radius: 999px;
+    }
+
+    /* leaves room for the sticky header when a menu link jumps to a section */
+    section[id],
+    footer[id] {
+        scroll-margin-top: 5rem;
+    }
+
+    .hero {
+        padding: 9rem 0;
+    }
+
+    .hero h2 {
+        font-size: 4.2rem;
+    }
+
+    .section {
+        padding: 6rem 0;
+    }
+
+    h2 {
+        font-size: 2.8rem;
+    }
+
+    /* panel and sidebar titles stay smaller than the big section titles */
+    .panel h2 {
+        font-size: 2rem;
+    }
+
+    .course-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    /* featured card is now 2 columns wide and 2 rows tall */
+    .featured {
+        grid-row: span 2;
+    }
+
+    /* last card goes back to normal size in the 3-column layout */
+    .course-card:last-child {
+        grid-column: auto;
+    }
+
+    /* 4 cards in one row */
+    .material-card {
+        flex: 1 1 calc(25% - 1.5rem);
+    }
+
+    /* video gets 2 parts of the width, the music card gets 1 */
+    .media-grid {
+        grid-template-columns: 2fr 1fr;
+    }
+
+    /* main content 3 parts, sidebar 1 part */
+    .page-layout {
+        grid-template-columns: 3fr 1fr;
+        align-items: start;
+        padding-top: 6rem;
+        padding-bottom: 6rem;
+    }
+
+    .sidebar {
+        flex-direction: column;
+        flex-wrap: nowrap;
+    }
+
+    .side-box {
+        flex: none;
+    }
+}
+
+/* Week 2: Beginner courses, Course at a glance and total study time
+   card-grid is a simpler grid than course-grid: no featured card, every card the same size.
+   It goes 1 column on mobile, 2 on tablet and 4 on desktop. */
+.card-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    margin-bottom: 2.5rem;
+}
+
+.glance-box {
+    background-color: var(--purple-soft);
+    border-radius: 24px;
+    padding: 2rem;
+}
+
+.glance-box h3 {
+    margin-bottom: 1rem;
+}
+
+/* course lines with a small purple dot in front of each one */
+.glance-list {
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.6rem;
+    margin-bottom: 1.5rem;
+}
+
+.glance-list li {
+    position: relative;
+    padding-left: 1.2rem;
+}
+
+.glance-list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.6em;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background-color: var(--purple);
+}
+
+.total-time {
+    display: inline-block;
+    background-color: var(--purple);
+    color: #ffffff;
+    font-weight: 600;
+    padding: 0.5rem 1.2rem;
+    border-radius: 999px;
+}
+
+@media (min-width: 600px) {
+    .card-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    /* undo the course-grid rule that stretches the last card across the row */
+    .card-grid .course-card:last-child {
+        grid-column: auto;
+    }
+
+    .glance-list {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 1024px) {
+    .card-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .glance-list {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
